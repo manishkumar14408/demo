@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>n8n Business Outreach Workflow</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px;
+        }
+        .container {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            max-width: 1000px;
+            width: 100%;
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .mermaid {
+            display: flex;
+            justify-content: center;
+        }
+        .description {
+            margin-top: 30px;
+            line-height: 1.6;
+            color: #555;
+        }
+        .step {
+            margin-bottom: 10px;
+        }
+        .step-title {
+            font-weight: bold;
+            color: #2c3e50;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>n8n Workflow: Google Maps Scraper & Website Outreach</h1>
+
+    <div class="mermaid">
+        graph TD
+            Start([Start: Local n8n Instance]) --> Scrape[Scrape Google Maps: Nearby Businesses]
+            Scrape --> Extract[Extract: Name, Address, Phone, Email, Website, Reviews]
+            Extract --> Excel1[Save to Excel: Initial Lead List]
+            
+            Excel1 --> Filter{Has Website?}
+            Filter -- Yes --> End1([Skip / Future Follow-up])
+            Filter -- No --> GPT_BRD[ChatGPT: Generate BRD for 1-Page Static Site]
+            
+            GPT_BRD --> CreateWeb[Create & Host 1-Pager Website]
+            note1[Manual/Semi-Auto: Host on GitHub Pages/Netlify] -.-> CreateWeb
+            
+            CreateWeb --> Excel2[Update Excel: Add Hosted URL]
+            
+            Excel2 --> LoopEmail[Loop: Businesses with Email]
+            LoopEmail --> SendEmail[Mail Created Website + Quotation]
+            SendEmail --> End2([Process Complete])
+
+            style Start fill:#f9f,stroke:#333,stroke-width:2px
+            style End2 fill:#bbf,stroke:#333,stroke-width:2px
+            style Filter fill:#fff4dd,stroke:#d4a017,stroke-width:2px
+            style GPT_BRD fill:#d4f1f4,stroke:#00758f,stroke-width:2px
+    </div>
+
+    <div class="description">
+        <h3>Workflow Summary</h3>
+        <div class="step"><span class="step-title">1. Data Acquisition:</span> Run a local n8n flow to scrape Google Maps for nearby businesses, capturing essential contact info and review data.</div>
+        <div class="step"><span class="step-title">2. Lead Qualification:</span> Filter results to identify businesses currently lacking a website.</div>
+        <div class="step"><span class="step-title">3. Content Generation:</span> For each "no-website" lead, use ChatGPT to generate a Business Requirements Document (BRD) for a static site.</div>
+        <div class="step"><span class="step-title">4. Site Creation:</span> Build a high-converting 1-pager. (Currently a manual/semi-automated step to host on free platforms).</div>
+        <div class="step"><span class="step-title">5. Targeted Outreach:</span> Loop through the qualified leads with emails, sending the live demo link and a value-based quotation.</div>
+    </div>
+</div>
+
+<script>
+    mermaid.initialize({ startOnLoad: true, theme: 'neutral' });
+</script>
+
+</body>
+</html>

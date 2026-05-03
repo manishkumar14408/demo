@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WhatsApp AI Automation | Your Business Catalyst</title>
+    <style>
+        :root {
+            --primary: #25d366;
+            --secondary: #075e54;
+            --dark: #128c7e;
+            --light: #dcf8c6;
+            --bg: #f0f2f5;
+            --white: #ffffff;
+            --text: #333333;
+            --gray: #666666;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: var(--secondary);
+            color: var(--white);
+            padding: 2rem 1rem;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .hero-section {
+            background: linear-gradient(135deg, var(--secondary), var(--dark));
+            color: var(--white);
+            padding: 4rem 1rem;
+            text-align: center;
+        }
+
+        .hero-image {
+            max-width: 100%;
+            height: auto;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            margin-bottom: 2rem;
+            max-height: 500px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: -3rem auto 3rem;
+            padding: 2rem;
+            background: var(--white);
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+
+        .catalogue-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .catalogue-header h2 {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .product-card {
+            border: 2px solid var(--light);
+            border-radius: 15px;
+            padding: 2.5rem;
+            transition: transform 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+        }
+
+        .product-title {
+            color: var(--dark);
+            font-size: 1.8rem;
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .price-tag {
+            background-color: var(--primary);
+            color: var(--white);
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin: 1rem 0;
+        }
+
+        .badge {
+            background-color: #e3f2fd;
+            color: #1976d2;
+            padding: 0.4rem 1rem;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .section-label {
+            font-weight: bold;
+            color: var(--secondary);
+            margin-top: 1.5rem;
+            display: block;
+            font-size: 1.1rem;
+        }
+
+        .features-list {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .features-list li {
+            padding: 0.5rem 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .features-list li::before {
+            content: "✓";
+            color: var(--primary);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .btn-whatsapp {
+            background-color: var(--primary);
+            color: white;
+            padding: 1rem 2rem;
+            text-decoration: none;
+            border-radius: 50px;
+            display: inline-block;
+            margin-top: 2rem;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                margin: -2rem 1rem 2rem;
+                padding: 1.5rem;
+            }
+            .catalogue-header h2 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hero-section">
+        <h1>Welcome to WhatsApp Automation</h1>
+        <p>Take your business to the next level with AI-powered interactions</p>
+    </div>
+
+    <div class="container">
+        <div class="catalogue-header">
+            <h2>🏪 Your AI Automation Catalogue</h2>
+            <p>Ready-to-deploy solutions for growing businesses</p>
+        </div>
+
+        <div class="product-card">
+            <h3 class="product-title">🔹 1. AI Sales Assistant <span class="badge">Starter Pack</span></h3>
+            
+            <div class="price-tag">💰 Price: ₹7,999 – ₹12,999</div>
+
+            <span class="section-label">🧠 Positioning:</span>
+            <p>Turn your WhatsApp into a 24/7 sales executive</p>
+
+            <span class="section-label">📄 Description:</span>
+            <ul class="features-list">
+                <li>Instant auto-replies to all customer queries</li>
+                <li>Lead capture system (name, phone, requirement)</li>
+                <li>FAQ automation</li>
+                <li>Saves 2–3 hours daily</li>
+            </ul>
+
+            <div style="text-align: center; margin-top: 2rem;">
+                <img src="/images/hero.jpg" alt="AI Sales Assistant" class="hero-image">
+            </div>
+
+            <div style="text-align: center;">
+                <a href="#" class="btn-whatsapp">Get Started with AI Sales Assistant</a>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 WhatsApp Automation Business. Powered by AI.</p>
+    </footer>
+</body>
+</html>
